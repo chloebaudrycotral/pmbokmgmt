@@ -1,0 +1,638 @@
+[
+  {
+    "nom": "Justification Commerciale",
+    "groupe": null,
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "F",
+      "DR4": "R"
+    }
+  },
+  {
+    "nom": "Stratégie Commerciale",
+    "groupe": "Justification Commerciale",
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "F"
+    }
+  },
+  {
+    "nom": "Analyse de Rentabilité",
+    "groupe": "Justification Commerciale",
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "F",
+      "DR3": "R"
+    }
+  },
+  {
+    "nom": "Prévisions des ventes",
+    "groupe": "Justification Commerciale",
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "F",
+      "DR3": "R"
+    }
+  },
+  {
+    "nom": "Exigences concernant le produit",
+    "groupe": "Justification Commerciale",
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "F"
+    }
+  },
+  {
+    "nom": "Plan d'Evolution du Produit",
+    "groupe": null,
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "U",
+      "DR2": "U",
+      "DR3": "F",
+      "DR4": "R"
+    }
+  },
+  {
+    "nom": "Liste des Produits provenant de sociétés tiers",
+    "groupe": null,
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "F",
+      "DR2": "R"
+    }
+  },
+  {
+    "nom": "Plan gestion SAV",
+    "groupe": null,
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "F",
+      "DR4": "R"
+    }
+  },
+  {
+    "nom": "Plan de Communication Marketing",
+    "groupe": "Plan de Lancement de Produit",
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR1": "C",
+      "DR2": "U",
+      "DR3": "F",
+      "DR4": "R"
+    }
+  },
+  {
+    "nom": "Plan de Lancement Commercial",
+    "groupe": "Plan de Lancement de Produit",
+    "responsable": "Représentant Projet des ventes",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directeur des Ventes"
+    ],
+    "attendus": {
+      "DR2": "C",
+      "DR3": "F",
+      "DR4": "R"
+    }
+  },
+  {
+    "nom": "Plan d'Information Client",
+    "groupe": "Plan de Lancement de Produit",
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR2": "C",
+      "DR3": "F",
+      "DR4": "R"
+    }
+  },
+  {
+    "nom": "Package d'Information Technique au Client",
+    "groupe": "Plan de Lancement de Produit",
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directeur R&D"
+    ],
+    "attendus": {
+      "DR1": "C",
+      "DR2": "U",
+      "DR3": "F",
+      "DR4": "R"
+    }
+  },
+  {
+    "nom": "Plan de Service Client",
+    "groupe": null,
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "F",
+      "DR2": "R",
+      "DR3": "R",
+      "DR4": "R",
+      "DR5": "R"
+    }
+  },
+  {
+    "nom": "Plan de Fin de Vie",
+    "groupe": null,
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR5": "C",
+      "DR6": "F",
+      "DR7": "R"
+    }
+  },
+  {
+    "nom": "Présentation DR0",
+    "groupe": null,
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR0": "F"
+    }
+  },
+  {
+    "nom": "Présentation DR3",
+    "groupe": null,
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR3": "F"
+    }
+  },
+  {
+    "nom": "Présentation DR6",
+    "groupe": null,
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR6": "F"
+    }
+  },
+  {
+    "nom": "Présentation EOS",
+    "groupe": null,
+    "responsable": "Chef de produit",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directrice MarCom"
+    ],
+    "attendus": {
+      "DR7": "F"
+    }
+  },
+  {
+    "nom": "Plan de Développement Projet",
+    "groupe": null,
+    "responsable": "PCTL",
+    "revue": "",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Responsable du PMO"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "F",
+      "DR2": "R",
+      "DR4": "R"
+    }
+  },
+  {
+    "nom": "Plan de Management des Risques",
+    "groupe": null,
+    "responsable": "PCTL",
+    "revue": "",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Responsable du PMO"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "F",
+      "DR2": "R",
+      "DR3": "R",
+      "DR4": "R",
+      "DR5": "R",
+      "DR6": "R"
+    }
+  },
+  {
+    "nom": "Ecodéclaration",
+    "groupe": null,
+    "responsable": "PCTL",
+    "revue": "",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Responsable du PMO"
+    ],
+    "attendus": {
+      "DR3": "C",
+      "DR4": "F"
+    }
+  },
+  {
+    "nom": "Statut des Brevets",
+    "groupe": null,
+    "responsable": "PCTL",
+    "revue": "",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Responsable du PMO"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "U",
+      "DR2": "F"
+    }
+  },
+  {
+    "nom": "Rapport sur les leçons apprises",
+    "groupe": null,
+    "responsable": "PCTL",
+    "revue": "",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Responsable du PMO"
+    ],
+    "attendus": {
+      "DR1": "C",
+      "DR2": "U",
+      "DR3": "U",
+      "DR4": "U",
+      "DR5": "F"
+    }
+  },
+  {
+    "nom": "Présentation DR1",
+    "groupe": null,
+    "responsable": "PCTL",
+    "revue": "",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Responsable du PMO"
+    ],
+    "attendus": {
+      "DR1": "F"
+    }
+  },
+  {
+    "nom": "Présentation DR2",
+    "groupe": null,
+    "responsable": "PCTL",
+    "revue": "",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Responsable du PMO"
+    ],
+    "attendus": {
+      "DR2": "F"
+    }
+  },
+  {
+    "nom": "Présentation DR4",
+    "groupe": null,
+    "responsable": "PCTL",
+    "revue": "",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Responsable du PMO"
+    ],
+    "attendus": {
+      "DR4": "F"
+    }
+  },
+  {
+    "nom": "Présentation DR5",
+    "groupe": null,
+    "responsable": "PCTL",
+    "revue": "",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Responsable du PMO"
+    ],
+    "attendus": {
+      "DR5": "F"
+    }
+  },
+  {
+    "nom": "Spécification Technique",
+    "groupe": null,
+    "responsable": "Représentant Projet de la R&D",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directeur R&D"
+    ],
+    "attendus": {
+      "DR1": "F",
+      "DR2": "R",
+      "DR4": "R"
+    }
+  },
+  {
+    "nom": "Architecture Produit, Système, Solution",
+    "groupe": null,
+    "responsable": "Représentant Projet de la R&D",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directeur R&D"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "F",
+      "DR2": "R"
+    }
+  },
+  {
+    "nom": "Documentations Technique",
+    "groupe": null,
+    "responsable": "Représentant Projet de la R&D",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Directeur R&D"
+    ],
+    "attendus": {
+      "DR1": "C",
+      "DR2": "F",
+      "DR4": "R"
+    }
+  },
+  {
+    "nom": "Plan des Achats",
+    "groupe": null,
+    "responsable": "Représentant Projet des Achats",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Responsable Achat"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "F",
+      "DR2": "R",
+      "DR4": "R"
+    }
+  },
+  {
+    "nom": "Plan d'Approvisionnement",
+    "groupe": null,
+    "responsable": "Représentant Projet de l'Approvisionnement",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Responsable de l'Approvisionnement"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "F",
+      "DR2": "R",
+      "DR4": "R"
+    }
+  },
+  {
+    "nom": "Plan Logistique",
+    "groupe": null,
+    "responsable": "Représentant Projet de l'Approvisionnement",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Responsable de l'Approvisionnement"
+    ],
+    "attendus": {
+      "DR1": "C",
+      "DR2": "U",
+      "DR3": "U",
+      "DR4": "F",
+      "DR5": "R"
+    }
+  },
+  {
+    "nom": "Plan d'Industrialisation",
+    "groupe": null,
+    "responsable": "Représentant Projet des Méthodes",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Responsable des Méthodes"
+    ],
+    "attendus": {
+      "DR1": "C",
+      "DR2": "U",
+      "DR3": "U",
+      "DR4": "F"
+    }
+  },
+  {
+    "nom": "Plan de Fabrication",
+    "groupe": null,
+    "responsable": "Représentant Projet de la Fabrication",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Responsable de la Fabrication"
+    ],
+    "attendus": {
+      "DR1": "C",
+      "DR2": "U",
+      "DR3": "U",
+      "DR4": "U",
+      "DR5": "F"
+    }
+  },
+  {
+    "nom": "Plan IT",
+    "groupe": null,
+    "responsable": "Représentant Projet de l'IT",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Représentant Projet de la Qualité",
+      "Responsable de l'IT"
+    ],
+    "attendus": {
+      "DR1": "C",
+      "DR2": "U",
+      "DR3": "U",
+      "DR4": "U",
+      "DR5": "F"
+    }
+  },
+  {
+    "nom": "Plan Qualité",
+    "groupe": null,
+    "responsable": "Représentant Projet de la Qualité",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Responsable de la Qualité"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "F",
+      "DR2": "R",
+      "DR4": "R"
+    }
+  },
+  {
+    "nom": "Plan de Qualification",
+    "groupe": null,
+    "responsable": "Représentant Projet de la Qualité",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Responsable de la Qualité"
+    ],
+    "attendus": {
+      "DR1": "C",
+      "DR2": "F",
+      "DR4": "R"
+    }
+  },
+  {
+    "nom": "Plan de Surveillance du Produit",
+    "groupe": null,
+    "responsable": "Représentant Projet de la Qualité",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Responsable de la Qualité"
+    ],
+    "attendus": {
+      "DR2": "C",
+      "DR4": "F"
+    }
+  },
+  {
+    "nom": "Plan de Test de Surveillance du Produit",
+    "groupe": null,
+    "responsable": "Représentant Projet de la Qualité",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Responsable de la Qualité"
+    ],
+    "attendus": {
+      "DR2": "C",
+      "DR4": "F"
+    }
+  },
+  {
+    "nom": "Statut AMDEC",
+    "groupe": null,
+    "responsable": "Représentant Projet de la Qualité",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Responsable de la Qualité"
+    ],
+    "attendus": {
+      "DR0": "C",
+      "DR1": "F"
+    }
+  },
+  {
+    "nom": "Plan de Gestion de Configuration (si nécessaire)",
+    "groupe": null,
+    "responsable": "Représentant Projet de la Qualité",
+    "revue": "PCTL",
+    "approbateurs": [
+      "Responsable de la Qualité"
+    ],
+    "attendus": {
+      "DR1": "C",
+      "DR2": "U",
+      "DR4": "F"
+    }
+  },
+  {
+    "nom": "Synthèse des retours d’expérience",
+    "groupe": null,
+    "responsable": "Chaque Expert",
+    "revue": "",
+    "approbateurs": [],
+    "attendus": {
+      "DR7": "F"
+    }
+  }
+]
