@@ -102,8 +102,110 @@ async function main() {
     data: { statut: "VALIDE", version: "1.0" },
   });
 
+  await db.charter.create({
+    data: {
+      projectId: projet.id,
+      justification:
+        "Opportunity de marché identifiée en DR0 : les clients cibles demandent une solution plus fiable. Rentabilité validée par la Justification Commerciale (TRI projeté sur 3 ans).",
+      objectifs:
+        "Mettre sur le marché le produit Athéra d'ici la DR5, dans l'enveloppe de 750 k€, avec un taux de défaut inférieur à 1 % et une première résolution support améliorée de 15 %.",
+      perimetre:
+        "Inclus : développement produit, industrialisation, qualification CE, plan commercial. Exclus : déclinaisons du produit pour d'autres marchés (plan d'évolution ultérieur).",
+      budgetAuthorise: 750000,
+      sponsor: "Marie Directrice MarCom",
+      autoritePctl:
+        "Le PCTL arbitre les décisions techniques et planning courantes. Tout dépassement de budget > 50 k€ ou changement de périmètre est escaladé au comité de direction.",
+      dateApprobation: new Date(),
+      approbateur: "Marie Directrice MarCom",
+    },
+  });
+
+  const definitionsTaches = [
+    { code: "1.1", nom: "Charte projet validée", duree: 0, jalon: true, preds: [] as string[], resp: "pctl@cotral.fr", statut: "TERMINE", avancement: 100 },
+    { code: "1.2", nom: "Plan de développement projet", duree: 5, jalon: false, preds: ["1.1"], resp: "pctl@cotral.fr", statut: "EN_COURS", avancement: 50 },
+    { code: "2.1", nom: "Spécifications techniques", duree: 10, jalon: false, preds: ["1.2"], resp: "membre@cotral.fr", statut: "A_FAIRE", avancement: 0 },
+    { code: "2.2", nom: "Développement produit", duree: 20, jalon: false, preds: ["2.1"], resp: "membre@cotral.fr", statut: "A_FAIRE", avancement: 0 },
+    { code: "2.3", nom: "Vérification produit", duree: 10, jalon: false, preds: ["2.2"], resp: "membre@cotral.fr", statut: "A_FAIRE", avancement: 0 },
+    { code: "3.1", nom: "Plan d'industrialisation", duree: 8, jalon: false, preds: ["2.1"], resp: "pctl@cotral.fr", statut: "A_FAIRE", avancement: 0 },
+    { code: "3.2", nom: "Qualification produit", duree: 10, jalon: false, preds: ["2.3", "3.1"], resp: "qualite@cotral.fr", statut: "A_FAIRE", avancement: 0 },
+    { code: "4.1", nom: "Lancement commercial limité", duree: 0, jalon: true, preds: ["3.2"], resp: "marcom@cotral.fr", statut: "A_FAIRE", avancement: 0 },
+  ];
+  const tachesParCode = new Map<string, string>();
+  for (const t of definitionsTaches) {
+    const creee = await db.task.create({
+      data: {
+        projectId: projet.id,
+        code: t.code,
+        nom: t.nom,
+        dureeJours: t.duree,
+        jalon: t.jalon,
+        statut: t.statut,
+        avancement: t.avancement,
+        responsableId: users.get(t.resp),
+        predecessors: {
+          connect: t.preds
+            .map((p) => tachesParCode.get(p))
+            .filter((id): id is string => Boolean(id))
+            .map((id) => ({ id })),
+        },
+      },
+    });
+    tachesParCode.set(t.code, creee.id);
+  }
+
+  await db.risk.createMany({
+    data: [
+      {
+        projectId: projet.id,
+        description:
+          "Retard de livraison d'un composant électronique critique pouvant décaler la qualification produit et la DR4.",
+        categorie: "Approvisionnement",
+        probabilite: 4,
+        impact: 4,
+        proprietaire: "Représentant Projet des Achats",
+        attenuation:
+          "Double sourçage qualifié et commandes anticipées dès DR2.",
+        contingence: "Stock de sécurité sur les composants critiques.",
+        declencheur: "Retard fournisseur supérieur à 2 semaines.",
+      },
+      {
+        projectId: projet.id,
+        description:
+          "Non-conformité CE détectée lors des tests de qualification, nécessitant une reprise de conception.",
+        categorie: "Qualité",
+        probabilite: 2,
+        impact: 5,
+        proprietaire: "Représentant Projet de la Qualité",
+        attenuation: "Revue de conception prématurée avec le laboratoire certifié.",
+        contingence: "Reserve planning de 2 semaines avant DR4.",
+        declencheur: "Échec à un essai de type.",
+      },
+      {
+        projectId: projet.id,
+        description:
+          "Sous-estimation de la charge de développement logiciel (biais d'optimisme sur les tâches nouvelles).",
+        categorie: "Planning",
+        probabilite: 3,
+        impact: 3,
+        proprietaire: "PCTL",
+        attenuation: "Estimations à trois points et revue hebdomadaire de l'avancement.",
+        contingence: "Renfort ponctuel de la R&D.",
+        declencheur: "Derive > 10 % sur le chemin critique.",
+      },
+      {
+        projectId: projet.id,
+        description: "Indisponibilité de la salle d'essais sur le créneau prévu.",
+        categorie: "Ressources",
+        probabilite: 1,
+        impact: 2,
+        statut: "CLOS",
+        proprietaire: "Représentant Projet de la Qualité",
+      },
+    ],
+  });
+
   console.log(
-    `Seed terminé : ${UTILISATEURS.length} utilisateurs, projet « ${projet.nom} » avec ${DR_GATES.length} jalons et ${projet.deliverables.length} livrables.`,
+    `Seed terminé : ${UTILISATEURS.length} utilisateurs, projet « ${projet.nom} » avec ${DR_GATES.length} jalons, ${projet.deliverables.length} livrables, ${definitionsTaches.length} tâches et 4 risques.`,
   );
 }
 

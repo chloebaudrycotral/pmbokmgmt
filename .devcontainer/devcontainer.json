@@ -1,0 +1,21 @@
+{
+  "name": "PMBOK Mgmt — développement",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "PMBOK Mgmt (application)",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "containerEnv": {
+    "SERVER_ACTIONS_ALLOWED_ORIGINS": "*.app.github.dev,*.preview.app.github.dev,*.github.dev,localhost:3000,127.0.0.1:3000"
+  },
+  "postCreateCommand": "cp .env.example .env && npm install && npx prisma db push && npm run db:seed",
+  "postStartCommand": "nohup npm run dev > /tmp/pmbokmgmt-dev.log 2>&1 &",
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "bradlc.vscode-tailwindcss"]
+    }
+  }
+}

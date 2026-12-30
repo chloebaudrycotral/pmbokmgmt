@@ -26,6 +26,37 @@ Next.js (App Router) · TypeScript strict · Prisma · SQLite en développement
 (PostgreSQL cible en production) · Tailwind CSS · JWT (`jose`) · bcrypt ·
 Vitest. Interface en français, sobre et dense.
 
+## Tester sans rien installer : GitHub Codespaces
+
+Aucune installation locale n'est requise (pas de Node.js, pas de droits admin) :
+
+1. Ouvrir https://github.com/codespaces/new?repo=chloebaudrycotral/pmbokmgmt&ref=vibe/lot2-noyau-pmbok-f9a4dd
+   (ou : page de la branche → **Code** → **Codespaces** → **Create codespace**).
+2. Laisser l'initialisation se terminer (~2–3 min) : le `postCreateCommand`
+   installe les dépendances, crée la base SQLite et seed les données de démo ;
+   le `postStartCommand` lance le serveur de développement.
+3. Le port **3000** est détecté automatiquement : cliquer sur **« Open in
+   browser »** dans la notification, ou onglet **Ports** → icône globe sur la
+   ligne 3000.
+4. Se connecter avec `pctl@cotral.fr` / `demo1234` (voir comptes plus bas).
+
+En cas de souci : dans le terminal du Codespace, vérifier le journal
+`cat /tmp/pmbokmgmt-dev.log`, ou relancer manuellement `npm run dev`.
+
+Si l'erreur « Invalid Server Actions request » apparaît lors de la connexion :
+elle vient du contrôle CSRF des Server Actions derrière le relais de port
+Codespaces. Mettre à jour la branche (`git pull`), puis dans le terminal :
+
+```bash
+pkill -f next-server
+export SERVER_ACTIONS_ALLOWED_ORIGINS="*.app.github.dev,*.preview.app.github.dev,*.github.dev"
+nohup npm run dev > /tmp/pmbokmgmt-dev.log 2>&1 &
+```
+
+Puis fermer l'onglet de l'application et le rouvrir (rechargement complet
+`Ctrl+Shift+R`) avant de se connecter. Un Codespace recréé à partir de la
+branche à jour applique ce correctif automatiquement (`containerEnv`).
+
 ## Démarrage
 
 ```bash
@@ -53,10 +84,22 @@ npm test
 npm run build
 ```
 
+## Lot 2 — Noyau PMBOK (livré)
+
+- **Charte projet** (domaine Governance) : justification commerciale, objectifs
+  SMART, périmètre, budget autorisé, sponsor, autorité du PCTL, approbation.
+- **WBS & planning** (domaines Scope et Schedule) : tâches/paquets de travail
+  hiérarchiques, responsables, dépendances fin→début, jalons ; **diagramme de
+  Gantt** et **chemin critique (CPM)** calculés automatiquement (dates au plus
+  tôt/tard, marges, détection de cycles), ancrés sur la date de début projet.
+- **Registre des risques** (domaine Risk) : probabilité × impact sur échelle
+  1–5, score et niveau (Faible/Moyen/Élevé/Critique), matrice 5×5, propriétaire,
+  plans d'atténuation et de contingence, seuils de déclenchement, statuts.
+- **CI GitHub Actions** (`.github/workflows/ci.yml`) : typecheck, tests
+  unitaires et build de production sur chaque PR et push sur `main`.
+
 ## Feuille de route
 
-- **Lot 2 — Noyau PMBOK** : charte projet, WBS/tâches, planning (Gantt),
-  registre des risques.
 - **Lot 3 — Domaines étendus** : finance (EVM, SPI/CPI), parties prenantes,
   ressources, qualité, communications.
 - **Lot 4 — Intégrations** : export MS Project/Excel, API REST, calendriers.
