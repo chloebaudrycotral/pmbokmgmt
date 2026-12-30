@@ -1,1 +1,71 @@
-# pmbokmgmt
+# PMBOK Mgmt
+
+Logiciel de pilotage de projets basé sur le **PMBOK 8e édition** (7 domaines de
+performance, 12 principes, tailoring) et sur le **processus PLC Cotral Lab** à
+revues de décision **DR0 → DR7**.
+
+## Lot 1 — Socle & PLC (livré)
+
+- Authentification par email/mot de passe (session JWT signée, cookie httpOnly)
+  et rôles : Admin, PCTL, Approbateur (sponsor/comité), Membre, Lecteur.
+- Portefeuille de projets avec progression PLC.
+- Instanciation automatique du référentiel PLC à la création d'un projet :
+  - 8 jalons DR0–DR7 (objectifs et phases du processus PLC) ;
+  - matrice des **43 livrables** extraite du référentiel `ID04.018` avec, pour
+    chaque livrable, responsable, approbateurs et statut attendu par DR
+    (`C` concept, `F` final validé, `U` mis à jour, `R` révisé).
+- Suivi du statut réel des livrables et **tailoring** (livrable non applicable).
+- **Workflow de passage de jalon** : le PCTL soumet la revue au comité uniquement
+  si le jalon précédent est validé et si tous les livrables attendus sont
+  conformes ; les approbateurs approuvent ou rejettent, avec historisation des
+  décisions.
+
+## Stack
+
+Next.js (App Router) · TypeScript strict · Prisma · SQLite en développement
+(PostgreSQL cible en production) · Tailwind CSS · JWT (`jose`) · bcrypt ·
+Vitest. Interface en français, sobre et dense.
+
+## Démarrage
+
+```bash
+cp .env.example .env        # puis renseigner SESSION_SECRET
+npm install
+npx prisma db push
+npm run db:seed             # utilisateurs de démo + projet « Athéra »
+npm run dev                 # http://localhost:3000
+```
+
+Comptes de démonstration (mot de passe `demo1234`) :
+`admin@cotral.fr`, `pctl@cotral.fr`, `marcom@cotral.fr` (approbateur),
+`qualite@cotral.fr` (approbateur), `membre@cotral.fr`, `lecteur@cotral.fr`.
+
+Dans le projet de démonstration, « Plan Qualité » et « Statut AMDEC » sont
+volontairement laissés « À faire » : passez-les au statut attendu en DR0
+(Brouillon) dans l'onglet **Livrables** pour débloquer la soumission de la
+revue DR0, puis connectez-vous en `marcom@cotral.fr` pour l'approuver.
+
+## Vérifications
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
+
+## Feuille de route
+
+- **Lot 2 — Noyau PMBOK** : charte projet, WBS/tâches, planning (Gantt),
+  registre des risques.
+- **Lot 3 — Domaines étendus** : finance (EVM, SPI/CPI), parties prenantes,
+  ressources, qualité, communications.
+- **Lot 4 — Intégrations** : export MS Project/Excel, API REST, calendriers.
+
+## Notes sur les données source
+
+- La matrice des livrables est Extraite de `ID04.018 Liste des livrables PLC`
+  (feuille « Matrice des livrables du PLC », colonnes F→M = DR0→DR7).
+- La ligne « Synthèse des retours d'expérience » porte un `F` en colonne DR0
+  dans le fichier source : corrigée en `F` **DR7** (cohérent avec un rapport de
+  fin de projet), à confirmer avec le référent qualité. Le référentiel reste
+  modifiable par projet.
