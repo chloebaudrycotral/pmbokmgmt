@@ -18,6 +18,15 @@ export async function chargerProjet(id: string) {
         },
       },
       deliverables: { orderBy: { nom: "asc" } },
+      charter: true,
+      tasks: {
+        orderBy: [{ ordre: "asc" }, { code: "asc" }],
+        include: {
+          predecessors: { select: { id: true, code: true, nom: true } },
+          responsable: { select: { id: true, nom: true } },
+        },
+      },
+      risks: { orderBy: { createdAt: "asc" } },
       members: { include: { user: { select: { nom: true, email: true } } } },
     },
   });

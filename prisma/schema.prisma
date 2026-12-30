@@ -23,6 +23,7 @@ model User {
   memberships      ProjectMember[]
   reviewsRequested DrReview[]       @relation("requestedBy")
   decisions        ReviewDecision []
+  taches           Task[]
 }
 
 model Project {
@@ -37,6 +38,72 @@ model Project {
   members     ProjectMember[]
   gates       DrGate[]
   deliverables ProjectDeliverable[]
+  charter     Charter?
+  tasks       Task[]
+  risks       Risk[]
+}
+
+// Charte projet (domaine Governance, PMBOK 8) : autorise officiellement le
+// projet et définit objectifs, périmètre, budget et autorité du PCTL.
+model Charter {
+  id              String    @id @default(cuid())
+  projectId       String    @unique
+  justification   String    @default("")
+  objectifs       String    @default("")
+  perimetre       String    @default("")
+  budgetAuthorise Float?
+  sponsor         String    @default("")
+  autoritePctl    String    @default("")
+  dateApprobation DateTime?
+  approbateur     String    @default("")
+  updatedAt       DateTime  @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+// Élément de WBS / activité du planning (domaine Scope + Schedule).
+// Le planning est calculé par la méthode du chemin critique (CPM) à partir
+// des durées et des dépendances, ancré sur la date de début du projet.
+model Task {
+  id           String  @id @default(cuid())
+  projectId    String
+  parentId     String?
+  code         String
+  nom          String
+  description  String  @default("")
+  dureeJours   Int     @default(1)
+  jalon        Boolean @default(false)
+  statut       String  @default("A_FAIRE")
+  avancement   Int     @default(0)
+  responsableId String?
+  ordre        Int     @default(0)
+
+  project      Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  parent       Task?   @relation("SubTasks", fields: [parentId], references: [id], onDelete: Cascade)
+  children     Task[]  @relation("SubTasks")
+  responsable  User?   @relation(fields: [responsableId], references: [id])
+  predecessors Task[]  @relation("TaskDependencies")
+  successors   Task[]  @relation("TaskDependencies")
+}
+
+// Registre des risques (domaine Risk) : probabilité × impact, propriétaire,
+// plans d'atténuation et de contingence, seuils de déclenchement.
+model Risk {
+  id           String   @id @default(cuid())
+  projectId    String
+  description  String
+  categorie    String   @default("")
+  probabilite  Int      @default(3)
+  impact       Int      @default(3)
+  statut       String   @default("OUVERT")
+  proprietaire String   @default("")
+  attenuation  String   @default("")
+  contingence  String   @default("")
+  declencheur  String   @default("")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
 }
 
 model ProjectMember {

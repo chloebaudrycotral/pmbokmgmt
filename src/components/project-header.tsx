@@ -2,6 +2,9 @@ import Link from "next/link";
 
 const ONGLETS = [
   { cle: "jalons", label: "Jalons DR", suffixe: "" },
+  { cle: "charte", label: "Charte", suffixe: "/charte" },
+  { cle: "taches", label: "WBS & Planning", suffixe: "/taches" },
+  { cle: "risques", label: "Risques", suffixe: "/risques" },
   { cle: "livrables", label: "Livrables", suffixe: "/livrables" },
   { cle: "revues", label: "Revues & décisions", suffixe: "/revues" },
 ] as const;

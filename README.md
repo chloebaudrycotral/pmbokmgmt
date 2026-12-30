@@ -53,10 +53,22 @@ npm test
 npm run build
 ```
 
+## Lot 2 — Noyau PMBOK (livré)
+
+- **Charte projet** (domaine Governance) : justification commerciale, objectifs
+  SMART, périmètre, budget autorisé, sponsor, autorité du PCTL, approbation.
+- **WBS & planning** (domaines Scope et Schedule) : tâches/paquets de travail
+  hiérarchiques, responsables, dépendances fin→début, jalons ; **diagramme de
+  Gantt** et **chemin critique (CPM)** calculés automatiquement (dates au plus
+  tôt/tard, marges, détection de cycles), ancrés sur la date de début projet.
+- **Registre des risques** (domaine Risk) : probabilité × impact sur échelle
+  1–5, score et niveau (Faible/Moyen/Élevé/Critique), matrice 5×5, propriétaire,
+  plans d'atténuation et de contingence, seuils de déclenchement, statuts.
+- **CI GitHub Actions** (`.github/workflows/ci.yml`) : typecheck, tests
+  unitaires et build de production sur chaque PR et push sur `main`.
+
 ## Feuille de route
 
-- **Lot 2 — Noyau PMBOK** : charte projet, WBS/tâches, planning (Gantt),
-  registre des risques.
 - **Lot 3 — Domaines étendus** : finance (EVM, SPI/CPI), parties prenantes,
   ressources, qualité, communications.
 - **Lot 4 — Intégrations** : export MS Project/Excel, API REST, calendriers.
