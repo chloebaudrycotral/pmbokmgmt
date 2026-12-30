@@ -43,6 +43,20 @@ Aucune installation locale n'est requise (pas de Node.js, pas de droits admin) :
 En cas de souci : dans le terminal du Codespace, vérifier le journal
 `cat /tmp/pmbokmgmt-dev.log`, ou relancer manuellement `npm run dev`.
 
+Si l'erreur « Invalid Server Actions request » apparaît lors de la connexion :
+elle vient du contrôle CSRF des Server Actions derrière le relais de port
+Codespaces. Mettre à jour la branche (`git pull`), puis dans le terminal :
+
+```bash
+pkill -f next-server
+export SERVER_ACTIONS_ALLOWED_ORIGINS="*.app.github.dev,*.preview.app.github.dev,*.github.dev"
+nohup npm run dev > /tmp/pmbokmgmt-dev.log 2>&1 &
+```
+
+Puis fermer l'onglet de l'application et le rouvrir (rechargement complet
+`Ctrl+Shift+R`) avant de se connecter. Un Codespace recréé à partir de la
+branche à jour applique ce correctif automatiquement (`containerEnv`).
+
 ## Démarrage
 
 ```bash
