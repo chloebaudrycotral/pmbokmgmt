@@ -26,6 +26,23 @@ Next.js (App Router) · TypeScript strict · Prisma · SQLite en développement
 (PostgreSQL cible en production) · Tailwind CSS · JWT (`jose`) · bcrypt ·
 Vitest. Interface en français, sobre et dense.
 
+## Tester sans rien installer : GitHub Codespaces
+
+Aucune installation locale n'est requise (pas de Node.js, pas de droits admin) :
+
+1. Ouvrir https://github.com/codespaces/new?repo=chloebaudrycotral/pmbokmgmt&ref=vibe/lot2-noyau-pmbok-f9a4dd
+   (ou : page de la branche → **Code** → **Codespaces** → **Create codespace**).
+2. Laisser l'initialisation se terminer (~2–3 min) : le `postCreateCommand`
+   installe les dépendances, crée la base SQLite et seed les données de démo ;
+   le `postStartCommand` lance le serveur de développement.
+3. Le port **3000** est détecté automatiquement : cliquer sur **« Open in
+   browser »** dans la notification, ou onglet **Ports** → icône globe sur la
+   ligne 3000.
+4. Se connecter avec `pctl@cotral.fr` / `demo1234` (voir comptes plus bas).
+
+En cas de souci : dans le terminal du Codespace, vérifier le journal
+`cat /tmp/pmbokmgmt-dev.log`, ou relancer manuellement `npm run dev`.
+
 ## Démarrage
 
 ```bash
